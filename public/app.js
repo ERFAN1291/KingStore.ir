@@ -1,5 +1,5 @@
 /* Kingshop storefront — static frontend, no database, no customer accounts. */
-const TELEGRAM_USERNAME = "KingShopSupport0";
+const TELEGRAM_USERNAME = "KingShopSupportir";
 const CART_STORAGE_KEY = "kingshop_cart_v1";
 
 // The first four prices were supplied by the store owner.
