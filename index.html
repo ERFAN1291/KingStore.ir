@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KingStore | فروشگاه گیمینگ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --panel: #151a24;
+      --panel2: #1c2230;
+      --text: #f5f6fa;
+      --muted: #aab2c2;
+      --accent: #8b5cf6;
+      --green: #24d6ad;
+      --border: #2a3141;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, .94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .brand span { color: var(--green); }
+
+    .cart-button, .button {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 15px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-button:hover, .button:hover { filter: brightness(1.13); }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 23px;
+      height: 23px;
+      margin-right: 5px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: white;
+      color: #171321;
+      font-size: .8rem;
+    }
+
+    .hero {
+      margin: 30px auto;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(139,92,246,.2), transparent 40%),
+        var(--panel);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    .hero p { color: var(--muted); margin: 0; }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 16px;
+    }
+
+    .section-title h2 { margin: 0; }
+    .muted { color: var(--muted); }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-bottom: 55px;
+    }
+
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--panel);
+    }
+
+    .product-art {
+      display: grid;
+      place-items: center;
+      min-height: 135px;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #27213f, #15332f);
+    }
+
+    .product-info { padding: 16px; }
+    .product h3 { margin: 0 0 4px; }
+    .product p { min-height: 46px; margin: 0 0 12px; color: var(--muted); }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price { color: var(--green); font-weight: 800; }
+    .add-button { padding: 8px 12px; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      padding: 18px;
+      background: rgba(0,0,0,.7);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.open { display: flex; }
+
+    .cart-panel {
+      width: min(560px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 20px 70px #0009;
+    }
+
+    .cart-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-heading h2 { margin: 0; }
+
+    .close-button, .qty-button {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      background: var(--panel2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cart-items { margin: 16px 0; }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-name { font-weight: 700; }
+    .cart-item-detail { color: var(--muted); font-size: .9rem; }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      font-weight: 800;
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 8px;
+      background: #168c69;
+    }
+
+    .empty {
+      padding: 20px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    footer {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 720px) {
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 25px; }
+    }
+
+    @media (max-width: 480px) {
+      .products { grid-template-columns: 1fr; }
+      .cart-item { align-items: flex-start; flex-direction: column; }
+      .nav { min-height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">King<span>Store</span></a>
+      <button class="cart-button" id="open-cart" type="button">
+        سبد خرید <span class="cart-count" id="cart-count">۰</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>خرید محصولات گیمینگ</h1>
+      <p>محصول‌ها را انتخاب کن، به سبد خریدت اضافه کن و سفارش را در تلگرام برای ما بفرست.</p>
+    </section>
+
+    <section aria-labelledby="products-title">
+      <div class="section-title">
+        <h2 id="products-title">محصولات</h2>
+        <span class="muted">برای تست، محصولات و قیمت‌ها نمونه‌اند</span>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="cart-overlay" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <section class="cart-panel">
+      <div class="cart-heading">
+        <h2 id="cart-title">سبد خرید</h2>
+        <button class="close-button" id="close-cart" type="button" aria-label="بستن">✕</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+      <div class="total-row">
+        <span>جمع کل:</span>
+        <span id="cart-total">۰ تومان</span>
+      </div>
+
+      <button class="button checkout" id="checkout" type="button">
+        ثبت نهایی سفارش در تلگرام
+      </button>
+      <p class="note">تلگرام با متن آمادهٔ سفارش باز می‌شود؛ برای ارسال، خودت دکمهٔ ارسال را بزن.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> KingStore</div>
+  </footer>
+
+  <script>
+    // محصولات و قیمت‌ها نمونه‌اند؛ این بخش را با محصولات واقعی خودت ویرایش کن.
+    const products = [
+      { id: 1, name: "۱۰۰۰ V-Bucks", description: "محصول نمونه برای تست سبد خرید", price: 500000, icon: "🎮" },
+      { id: 2, name: "بازی PlayStation", description: "محصول نمونه؛ نوع و ظرفیت را بعداً مشخص کن", price: 1200000, icon: "🕹️" },
+      { id: 3, name: "کوین بازی", description: "محصول نمونه برای آزمایش سفارش چندتایی", price: 350000, icon: "🪙" },
+      { id: 4, name: "بازی Xbox", description: "محصول نمونه؛ قیمت قابل ویرایش است", price: 950000, icon: "🎯" },
+      { id: 5, name: "کارت هدیه", description: "محصول دیجیتال نمونه", price: 700000, icon: "🎁" },
+      { id: 6, name: "بسته ویژه گیمینگ", description: "یک محصول نمونهٔ دیگر", price: 1500000, icon: "⚡" }
+    ];
+
+    // آیدی مقصد تلگرام، بدون @
+    const TELEGRAM_USERNAME = "KingShopSupport0";
+
+    const cart = {};
+    const productsElement = document.getElementById("products");
+    const overlay = document.getElementById("cart-overlay");
+    const cartItemsElement = document.getElementById("cart-items");
+
+    const formatPrice = amount =>
+      `${new Intl.NumberFormat("fa-IR").format(amount)} تومان`;
+
+    function renderProducts() {
+      productsElement.innerHTML = products.map(product => `
+        <article class="product">
+          <div class="product-art" aria-hidden="true">${product.icon}</div>
+          <div class="product-info">
+            <h3>${escapeHTML(product.name)}</h3>
+            <p>${escapeHTML(product.description)}</p>
+            <div class="product-footer">
+              <span class="price">${formatPrice(product.price)}</span>
+              <button class="button add-button" type="button" data-add="${product.id}">
+                افزودن به سبد
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart)
+        .map(([id, quantity]) => ({
+          product: products.find(product => product.id === Number(id)),
+          quantity
+        }))
+        .filter(item => item.product && item.quantity > 0);
+
+      const totalQuantity = entries.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = entries.reduce(
+        (sum, item) => sum + item.product.price * item.quantity, 0
+      );
+
+      document.getElementById("cart-count").textContent =
+        new Intl.NumberFormat("fa-IR").format(totalQuantity);
+      document.getElementById("cart-total").textContent = formatPrice(totalPrice);
+
+      if (!entries.length) {
+        cartItemsElement.innerHTML = '<div class="empty">سبد خریدت خالی است.</div>';
+        return;
+      }
+
+      cartItemsElement.innerHTML = entries.map
