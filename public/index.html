@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Kingshop؛ فروشگاه محصولات و خدمات دیجیتال گیمینگ با ثبت سفارش از طریق تلگرام.">
+  <title>Kingshop | فروشگاه گیمینگ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> فروشگاه Kingshop · ثبت سفارش آسان از طریق تلگرام</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="صفحه اصلی Kingshop">
+      <span class="brand-mark">K</span>
+      <span class="brand-copy"><strong>KING<span>SHOP</span></strong><small>LEVEL UP YOUR GAME</small></span>
+    </a>
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="جست‌وجوی محصول، بازی یا اشتراک..." autocomplete="off">
+      <kbd>جستجو</kbd>
+    </label>
+    <div class="header-actions">
+      <a class="support-link" href="https://t.me/KingShopSupport0" target="_blank" rel="noopener">پشتیبانی <span>↗</span></a>
+      <a class="cart-link" href="#cart" aria-label="سبد خرید">
+        <span class="cart-symbol">▣</span><span>سبد خرید</span><b id="cartCount">۰</b>
+      </a>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="دسته‌بندی محصولات">
+    <a href="#home" class="nav-item active" data-category="all">همه محصولات</a>
+    <a href="#category/fortnite" class="nav-item" data-category="fortnite">Fortnite & Battlefield</a>
+    <a href="#category/games" class="nav-item" data-category="games">بازی‌ها</a>
+    <a href="#category/subscriptions" class="nav-item" data-category="subscriptions">اشتراک‌ها</a>
+    <a href="#category/giftcards" class="nav-item" data-category="giftcards">گیفت‌کارت</a>
+    <a href="#category/entertainment" class="nav-item" data-category="entertainment">سرگرمی</a>
+    <a href="#category/boardgames" class="nav-item" data-category="boardgames">بردگیم</a>
+    <a href="#category/accessories" class="nav-item" data-category="accessories">لوازم جانبی</a>
+  </nav>
+
+  <main id="app" class="page-shell" tabindex="-1">
+    <div class="loading-state">در حال آماده‌سازی فروشگاه...</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home"><span class="brand-mark">K</span><span class="brand-copy"><strong>KING<span>SHOP</span></strong><small>LEVEL UP YOUR GAME</small></span></a>
+        <p>ویترین محصولات گیمینگ و دیجیتال. انتخاب محصول، افزودن به سبد خرید و پیگیری سفارش از طریق تلگرام.</p>
+      </div>
+      <div><h3>دسترسی سریع</h3><a href="#home">صفحه اصلی</a><a href="#category/games">بازی‌ها</a><a href="#category/subscriptions">اشتراک‌ها</a><a href="#cart">سبد خرید</a></div>
+      <div><h3>پشتیبانی</h3><a href="https://t.me/KingShopSupport0" target="_blank" rel="noopener">تلگرام Kingshop ↗</a><span class="footer-muted">@KingShopSupport0</span></div>
+    </div>
+    <div class="footer-bottom"><span>© Kingshop</span><span>طراحی‌شده با تم مشکی و بنفش</span></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html> 
