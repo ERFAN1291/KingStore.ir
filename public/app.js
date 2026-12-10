@@ -156,16 +156,14 @@ const products = rawProducts.map((item, index) => ({
   symbol: item[6],
   custom: Boolean(item[7]),
   featured: Boolean(item[8])
-}));
+})).filter(product => !["boardgames", "accessories"].includes(product.categoryKey));
 
 const categoryCards = [
   { key: "fortnite", title: "Fortnite & Battlefield", subtitle: "بسته‌ها و کوین‌ها", symbol: "🎯" },
   { key: "games", title: "بازی‌ها", subtitle: "بازی‌های دیجیتال", symbol: "🎮" },
   { key: "subscriptions", title: "اشتراک‌ها", subtitle: "Game Pass و PS Plus", symbol: "👑" },
   { key: "giftcards", title: "گیفت‌کارت", subtitle: "شارژ و اعتبار", symbol: "🎟️" },
-  { key: "entertainment", title: "سرگرمی", subtitle: "سرویس‌های دیجیتال", symbol: "▶️" },
-  { key: "boardgames", title: "بردگیم", subtitle: "بازی‌های رومیزی", symbol: "🎲" },
-  { key: "accessories", title: "لوازم جانبی", subtitle: "کنترلر و تجهیزات", symbol: "🕹️" }
+  { key: "entertainment", title: "سرگرمی", subtitle: "سرویس‌های دیجیتال", symbol: "▶️" }
 ];
 
 const app = document.getElementById("app");
