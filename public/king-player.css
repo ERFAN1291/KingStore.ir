@@ -10,3 +10,33 @@
 #king-player-root .kp-mini-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a99bbd;font:9px Tahoma,sans-serif;line-height:12px}
 #king-player-root .kp-mini-dot{flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#a879f5;box-shadow:0 0 8px #a879f5}
 @media(max-width:420px){#king-player-root .kp-mini{top:76px;right:8px;width:min(226px,calc(100vw - 16px));min-height:40px;padding:4px 5px;gap:3px;border-radius:13px}#king-player-root .kp-mini-btn{flex-basis:25px;width:25px;height:27px}#king-player-root .kp-mini-info strong{font-size:9px}#king-player-root .kp-mini-info small{font-size:8px}}
+
+/* KING PLAYER — live RGB spectrum */
+#king-player-root .kp-art{
+  background:radial-gradient(ellipse at 50% 50%,#211432 0%,#100c19 58%,#0b0911 100%);
+  isolation:isolate;
+}
+#king-player-root .kp-art:before,
+#king-player-root .kp-art:after{opacity:.12}
+#king-player-root .kp-spectrum{
+  position:absolute;inset:12px 13px;
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(4px,1.35vw,9px);
+  z-index:2;
+}
+#king-player-root .kp-spectrum i{
+  display:block;flex:1 1 0;max-width:19px;min-width:5px;
+  height:calc(10% + var(--bar-level,.15)*86%);
+  border-radius:999px;
+  background:linear-gradient(to top,
+    hsl(var(--bar-hue) 96% 57%),
+    hsl(calc(var(--bar-hue) + 35) 100% 72%));
+  box-shadow:0 0 7px hsl(var(--bar-hue) 100% 60% / .72),
+             0 0 17px hsl(var(--bar-hue) 100% 60% / .38);
+  opacity:.96;
+  transition:height 75ms linear;
+  will-change:height;
+}
+@media(prefers-reduced-motion:reduce){
+  #king-player-root .kp-spectrum i{transition:none}
+}
