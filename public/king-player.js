@@ -14,13 +14,16 @@
   let current = 0, playing = false, shuffle = false, repeat = false;
   const fmt = n => Number.isFinite(n) ? `${String(Math.floor(n/60)).padStart(2,'0')}:${String(Math.floor(n%60)).padStart(2,'0')}` : '--:--';
   function renderList(){ $('kpList').innerHTML = tracks.map((t,i)=>`<div class="kp-track ${i===current?'active':''}" data-index="${i}" role="button" tabindex="0"><span class="kp-track-num">${String(i+1).padStart(2,'0')}</span><span class="kp-track-name"><strong>${t.title}</strong><small>${t.artist}</small></span><span class="kp-track-state">${i===current&&playing?'♫':'›'}</span></div>`).join(''); }
-  function selectTrack(i){current=(i+tracks.length)%tracks.length;const t=tracks[current];$('kpTrackTitle').textContent=t.title;$('kpTrackArtist').textContent=t.artist;audio.pause();audio.removeAttribute('src');audio.load();playing=false;$('kpPlay').textContent='▶';$('kpStatus').textContent='منبع صوتی این آهنگ هنوز متصل نیست';$('kpSeek').value=0;$('kpElapsed').textContent='00:00';$('kpDuration').textContent='--:--';renderList();}
-  async function play(){const t=tracks[current];if(!t.src){$('kpStatus').textContent='برای پخش، منبع صوتی مجاز باید اضافه شود';return;}if(audio.src!==new URL(t.src,location.href).href)audio.src=t.src;try{await audio.play();playing=true;$('kpPlay').textContent='Ⅱ';$('kpStatus').textContent='در حال پخش';renderList();}catch(e){$('kpStatus').textContent='پخش شروع نشد؛ دوباره لمس کن';}}
-  function pause(){audio.pause();playing=false;$('kpPlay').textContent='▶';$('kpStatus').textContent='متوقف شد';renderList();}
+  function selectTrack(i){current=(i+tracks.length)%tracks.length;const t=tracks[current];$('kpTrackTitle').textContent=t.title;$('kpTrackArtist').textContent=t.artist;$('kpMiniTitle').textContent=t.title;$('kpMiniArtist').textContent=t.artist;audio.pause();audio.removeAttribute('src');audio.load();playing=false;$('kpPlay').textContent='▶';$('kpMiniPlay').textContent='▶';$('kpStatus').textContent='منبع صوتی این آهنگ هنوز متصل نیست';$('kpSeek').value=0;$('kpElapsed').textContent='00:00';$('kpDuration').textContent='--:--';renderList();}
+  async function play(){const t=tracks[current];if(!t.src){$('kpStatus').textContent='برای پخش، منبع صوتی مجاز باید اضافه شود';return;}if(audio.src!==new URL(t.src,location.href).href)audio.src=t.src;try{await audio.play();playing=true;$('kpPlay').textContent='Ⅱ';$('kpMiniPlay').textContent='Ⅱ';$('kpStatus').textContent='در حال پخش';renderList();}catch(e){$('kpStatus').textContent='پخش شروع نشد؛ دوباره لمس کن';}}
+  function pause(){audio.pause();playing=false;$('kpPlay').textContent='▶';$('kpMiniPlay').textContent='▶';$('kpStatus').textContent='متوقف شد';renderList();}
   function next(){const resume=playing;selectTrack(shuffle?Math.floor(Math.random()*tracks.length):current+1);if(resume)play();}
   $('kpYes').addEventListener('click',()=>{prompt.hidden=true;player.hidden=false;fab.hidden=true;selectTrack(current);play();});
   $('kpNo').addEventListener('click',()=>{prompt.hidden=true;player.hidden=true;fab.hidden=false;});
-  $('kpFab').addEventListener('click',()=>{fab.hidden=true;player.hidden=false;});
+  $('kpMiniOpen').addEventListener('click',()=>{fab.hidden=true;player.hidden=false;});
+  $('kpMiniPlay').addEventListener('click',()=>playing?pause():play());
+  $('kpMiniPrev').addEventListener('click',()=>{const resume=playing;selectTrack(current-1);if(resume)play();});
+  $('kpMiniNext').addEventListener('click',next);
   $('kpMin').addEventListener('click',()=>{player.hidden=true;fab.hidden=false;});
   $('kpClose').addEventListener('click',()=>{pause();player.hidden=true;fab.hidden=false;});
   $('kpPlay').addEventListener('click',()=>playing?pause():play());
