@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/king-player.css">
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> فروشگاه Kingshop · ثبت سفارش آسان از طریق تلگرام</div>
@@ -57,6 +58,24 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="king-player-root">
+  <div class="kp-backdrop" id="kpPrompt" role="dialog" aria-modal="true" aria-labelledby="kpPromptTitle">
+    <div class="kp-prompt"><div class="kp-orb">♫</div><span class="kp-kicker">A LITTLE MUSIC?</span><h2 id="kpPromptTitle">امروز موسیقی گوش بدیم؟</h2><p>KING PLAYER آماده‌ست؛ انتخاب با توئه.</p><div class="kp-prompt-actions"><button class="kp-btn kp-primary" id="kpYes">آره، پخش کن</button><button class="kp-btn kp-quiet" id="kpNo">نه، فعلاً نه</button></div><small>این سؤال با هر بار بارگذاری دوباره صفحه نمایش داده می‌شود.</small></div>
+  </div>
+  <button class="kp-fab" id="kpFab" aria-label="باز کردن KING PLAYER" hidden><span>♫</span><i></i></button>
+  <section class="kp-player" id="kpPlayer" aria-label="KING PLAYER" hidden>
+    <header class="kp-head"><div class="kp-brand"><div class="kp-logo">K</div><div><strong>KING<span> PLAYER</span></strong><small>YOUR SOUND. YOUR SPACE.</small></div></div><div class="kp-head-actions"><button class="kp-icon-btn" id="kpMin" aria-label="کوچک کردن">−</button><button class="kp-icon-btn" id="kpClose" aria-label="بستن پلیر">×</button></div></header>
+    <div class="kp-art"><div class="kp-art-ring"></div><div class="kp-art-note">♫</div><span class="kp-equalizer"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="kp-track-info"><span class="kp-kicker">NOW SELECTED</span><h2 id="kpTrackTitle">بوی گندم</h2><p id="kpTrackArtist">داریوش</p></div>
+    <div class="kp-progress"><span id="kpElapsed">00:00</span><input id="kpSeek" type="range" min="0" max="100" value="0" aria-label="موقعیت آهنگ"><span id="kpDuration">--:--</span></div>
+    <div class="kp-controls"><button class="kp-icon-btn" id="kpShuffle" aria-label="پخش تصادفی" title="پخش تصادفی">⤨</button><button class="kp-icon-btn kp-skip" id="kpPrev" aria-label="قبلی">▮◂</button><button class="kp-play" id="kpPlay" aria-label="پخش">▶</button><button class="kp-icon-btn kp-skip" id="kpNext" aria-label="بعدی">▸▮</button><button class="kp-icon-btn" id="kpRepeat" aria-label="تکرار" title="تکرار">↻</button></div>
+    <div class="kp-volume"><span>VOL</span><span>−</span><input id="kpVolume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="بلندی صدا"><span>+</span></div>
+    <div class="kp-list-head"><strong>PLAYLIST</strong><span>۳۰ TRACKS</span></div><div class="kp-list" id="kpList"></div>
+    <footer class="kp-foot"><span>✦ MADE FOR KINGSHOP</span><span id="kpStatus">آماده پخش · منبع صوتی هنوز متصل نیست</span></footer>
+    <audio id="kpAudio" preload="none"></audio>
+  </section>
+  </div>
   <script src="/app.js" defer></script>
+  <script src="/king-player.js" defer></script>
 </body>
 </html>
