@@ -4,29 +4,26 @@
 @media(max-width:700px){.announcement{font-size:9px}.site-header{grid-template-columns:1fr auto;gap:12px;padding:12px 14px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:17px}.search-box{grid-column:1/-1;grid-row:2;height:42px}.search-box kbd{display:none}.header-actions{gap:9px}.support-link{display:none}.cart-link{height:38px;padding:0 9px;font-size:10px}.category-nav{padding:0 10px}.nav-item{padding:12px 11px;font-size:10px}.page-shell{padding:18px 13px 42px}.hero{min-height:0;padding:27px 22px;grid-template-columns:1fr}.hero h1{font-size:29px;max-width:100%}.hero p{font-size:11px}.hero-art{min-height:170px}.hero-console{width:155px;height:155px;border-radius:30px}.hero-k{font-size:78px}.tag-one{top:10px;right:12%}.tag-two{bottom:8px;left:11%}.section{margin-top:30px}.section-heading h2{font-size:16px}.category-cards{grid-template-columns:repeat(3,1fr);gap:8px}.category-card{min-height:92px;padding:11px 9px}.category-card .cat-icon{font-size:21px}.category-card strong{font-size:10px}.category-card small{font-size:8px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:125px}.art-symbol{font-size:45px}.product-info{padding:10px}.product-title{font-size:11px;min-height:36px}.price{font-size:11px}.mini-add{width:31px;height:31px}.trust-strip{grid-template-columns:1fr;gap:8px}.trust-item{padding:12px}.detail-layout{grid-template-columns:1fr;gap:13px}.detail-art{min-height:245px}.detail-art .art-symbol{font-size:85px}.detail-panel{padding:18px}.detail-panel h1{font-size:20px}.detail-price{font-size:22px}.cart-layout{grid-template-columns:1fr}.summary-card{position:static;order:-1}.cart-list{padding:5px 12px}.cart-row{grid-template-columns:55px minmax(0,1fr) auto;gap:9px}.cart-thumb{width:55px;height:55px}.cart-row h3{font-size:10px}.cart-row .row-price{font-size:10px}.cart-row-actions{gap:4px}.cart-row-actions button{width:23px;height:23px}.footer-main{grid-template-columns:1fr 1fr;gap:24px}.footer-brand{grid-column:1/-1}.footer-bottom{font-size:8px}.page-title{font-size:21px}}
 @media(max-width:380px){.product-grid{gap:8px}.product-art{height:110px}.product-title{font-size:10px}.price{font-size:10px}.product-info{padding:8px}.mini-add{width:28px;height:28px}}
 
-/* Kingshop product artwork, platform marks, and checkout VPN reminder */
-.product-art,.detail-art{isolation:isolate;background-color:#100d18}
-.product-art .art-symbol,.detail-art .art-symbol{position:relative;z-index:0;opacity:.72}
-.product-cover,.detail-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:rgba(8,7,12,.92);z-index:1;padding:5px;transition:transform .35s ease,filter .35s ease}
-.product-card:hover .product-cover{transform:scale(1.035);filter:saturate(1.08)}
-.platform-mark{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:rgba(10,9,15,.88);border:1px solid rgba(255,255,255,.19);box-shadow:0 6px 18px rgba(0,0,0,.32);backdrop-filter:blur(8px);color:#fff}
-.platform-mark .platform-fallback{font-size:10px;font-weight:900;letter-spacing:-.4px;line-height:1}
-.platform-mark img{position:absolute;inset:5px;width:24px;height:24px;object-fit:contain;z-index:2}
-.platform-playstation{border-color:rgba(117,151,255,.48)}
-.platform-xbox{border-color:rgba(87,211,136,.5)}
-.platform-steam{border-color:rgba(159,190,228,.48)}
-.platform-nintendo{border-color:rgba(255,70,91,.5)}
-.platform-spotify{border-color:rgba(65,210,127,.5)}
-.platform-youtube{border-color:rgba(255,69,69,.5)}
-.platform-netflix{border-color:rgba(230,40,55,.52)}
-.art-label{z-index:4;text-shadow:0 2px 9px rgba(0,0,0,.95);pointer-events:none}
-.detail-art .platform-mark{width:44px;height:44px;top:17px;right:17px;border-radius:14px}
-.detail-art .platform-mark img{inset:6px;width:32px;height:32px}
-.detail-art .platform-mark .platform-fallback{font-size:12px}
-.detail-cover{padding:10px;background:rgba(8,7,12,.86)}
-.cart-thumb{position:relative;overflow:hidden}
-.cart-thumb>span{position:relative;z-index:0}
-.cart-thumb .cart-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;z-index:1}
-.vpn-warning{display:flex;align-items:flex-start;gap:8px;margin:9px 0 0;padding:8px 10px;border:1px solid rgba(255,89,112,.28);border-radius:10px;background:rgba(168,25,48,.09);color:#ff9aaa;font-size:9px;line-height:1.9}
-.vpn-warning-icon{flex:0 0 16px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;margin-top:2px;background:#a92740;color:#fff;font-size:10px;font-weight:900}
-@media(max-width:700px){.platform-mark{width:30px;height:30px;top:8px;right:8px}.platform-mark img{inset:4px;width:22px;height:22px}.detail-art .platform-mark{width:38px;height:38px;top:12px;right:12px}.detail-art .platform-mark img{inset:5px;width:28px;height:28px}.vpn-warning{font-size:8px;padding:7px 8px}}
+
+/* Kingshop product artwork and single platform marks */
+.product-art{isolation:isolate;background-color:#111018}
+.product-art:before{content:"";position:absolute;inset:0;z-index:2;border:0;width:auto;height:auto;border-radius:0;transform:none;background:linear-gradient(180deg,rgba(5,5,9,.16) 0%,rgba(5,5,9,0) 48%,rgba(5,5,9,.28) 100%);pointer-events:none}
+.product-art:after{display:none}
+.product-photo,.detail-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .45s ease}
+.product-art .art-symbol,.detail-art .art-symbol{position:relative;z-index:0}
+.product-art.has-photo .art-symbol,.detail-art.has-photo .art-symbol{display:none}
+.product-card:hover .product-photo{transform:scale(1.045)}
+.platform-mark{position:absolute;top:10px;right:10px;z-index:4;width:36px;height:36px;min-width:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:6px;background:rgba(7,8,12,.82);border:1px solid rgba(255,255,255,.28);box-shadow:0 5px 16px rgba(0,0,0,.32);backdrop-filter:blur(9px);color:#fff;font-family:Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:-.3px;direction:ltr}
+.platform-mark img{display:block;width:22px;height:22px;object-fit:contain}
+.platform-mark .mark-fallback{display:none;line-height:1}
+.platform-mark.has-fallback .mark-fallback{display:inline}
+.mark-bf{background:linear-gradient(145deg,rgba(25,34,42,.96),rgba(7,8,12,.92));border-color:rgba(226,189,111,.65);color:#e7c77f;font-size:14px;letter-spacing:-1px}
+.mark-fortnite{background:linear-gradient(145deg,rgba(54,44,106,.96),rgba(10,9,19,.94));border-color:rgba(166,142,255,.7);font-size:10px;letter-spacing:-.8px}
+.mark-xbox{border-color:rgba(16,124,16,.7)}.mark-steam{border-color:rgba(185,205,225,.55)}.mark-playstation{border-color:rgba(180,198,255,.6)}.mark-nintendo{border-color:rgba(230,0,18,.65)}.mark-spotify{border-color:rgba(30,215,96,.6)}.mark-youtube{border-color:rgba(255,0,51,.65)}.mark-netflix{border-color:rgba(229,9,20,.65)}
+.detail-art{isolation:isolate}
+.detail-art:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(5,5,9,.08),transparent 52%,rgba(5,5,9,.24));pointer-events:none}
+.detail-art .platform-mark{top:16px;right:16px;width:43px;height:43px}
+.detail-art .platform-mark img{width:26px;height:26px}
+.vpn-warning{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:8px 10px;border:1px solid rgba(255,82,105,.28);border-radius:10px;background:rgba(132,22,42,.12);color:#ff9baa;font-size:9px;line-height:1.85}
+.vpn-warning-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 17px;width:17px;height:17px;margin-top:1px;border-radius:50%;background:rgba(255,82,105,.16);border:1px solid rgba(255,115,137,.55);color:#ff7189;font-weight:900;font-size:11px}
+@media(max-width:700px){.platform-mark{top:7px;right:7px;width:31px;height:31px;min-width:31px;border-radius:9px;padding:5px}.platform-mark img{width:19px;height:19px}.detail-art .platform-mark{top:10px;right:10px;width:37px;height:37px}}
