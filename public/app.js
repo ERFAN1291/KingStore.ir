@@ -426,7 +426,6 @@ function renderHome(list = products, title = "ویترین فروشگاه", subt
     <section class="section" id="catalog">
       <div class="section-heading"><div><h2>${escapeHTML(title)}</h2><p>${escapeHTML(subtitle)}</p></div><span class="filter-chip">${toFaDigits(list.length)} محصول</span></div>
       ${productGrid(list)}
-      <p class="source-note">یادداشت قیمت‌گذاری: محصولات واردشده از صفحه اصلی Gamerenter با ۱۵۰٬۰۰۰ تومان افزایش نسبت به قیمت قابل‌مشاهده ثبت شده‌اند. این فهرست، محصولات قیمت‌دارِ نمایش‌داده‌شده در صفحه اصلی است و لزوماً تمام موجودی صفحات داخلی آن فروشگاه نیست. موجودی و جزئیات تحویل هر سفارش باید در تلگرام تأیید شود.</p>
     </section>
 
     <section class="trust-strip">
