@@ -145,6 +145,132 @@ const rawProducts = [
   ["DUALSHOCK 4 Wireless Controller", 6149000, "accessories", "لوازم جانبی", "PlayStation 4", "accessory", "🎮"]
 ];
 
+const PRODUCT_IMAGES = {
+  "ks-001": "https://media.altchar.com/prod/images/gm_featured_image/f7e35911c892-fortnite-crew.jpg",
+  "ks-002": "https://media.altchar.com/prod/images/gm_featured_image/f7e35911c892-fortnite-crew.jpg",
+  "ks-003": "https://media.vandal.net/m/19/193591/battlefield-6-202511211385164_1.jpg",
+  "ks-004": "https://media.vandal.net/m/19/193591/battlefield-6-202511211385164_1.jpg",
+  "ks-005": "https://cdn.cloudflare.steamstatic.com/steam/apps/2406770/header.jpg",
+  "ks-006": "https://www.game.co.uk/images/imgzoom/37/37379369_xxl.jpg",
+  "ks-007": "https://img.netzwelt.de/dw1600_dh900_sw1072_sh603_sx0_sy0_sr16x9_nu2/picture/original/2026/07/ea-sports-fc-27-standard-edition-cover-469064.jpeg",
+  "ks-008": "https://img.netzwelt.de/dw1600_dh900_sw1072_sh603_sx0_sy0_sr16x9_nu2/picture/original/2026/07/ea-sports-fc-27-standard-edition-cover-469064.jpeg",
+  "ks-009": "https://fixit.com.bd/wp-content/uploads/2023/09/cover-11-1.webp",
+  "ks-010": "https://bestmart.cl/cdn/shop/files/juego-ps4-spiderman-miles-morales-7688887.png?v=1758549777",
+  "ks-011": "https://www.lapolar.cl/dw/image/v2/BCPP_PRD/on/demandware.static/-/Sites-master-catalog/default/dw79ca46f7/images/large/21098183.jpg?sh=1200&sm=fit&sw=1200",
+  "ks-012": "https://myshopville.com/cdn/shop/files/Pac-man-Museum-Nintendo-Switch-COVER.jpg?v=1733525479",
+  "ks-013": "https://bitjumpgames.com/cdn/shop/files/Crash-Team-Racing-Nitro-Fueled---Nintendo-Switch_1.jpg?v=1761673778&width=1500",
+  "ks-014": "https://cdn.igm.gg/PROD/202510/f32023ed/orig.jpg",
+  "ks-015": "https://i5.walmartimages.com/asr/8c237119-800b-4f9f-9f2b-63beaf2105c7_1.beaddafb0fc32766074059459cf02fc0.jpeg",
+  "ks-016": "https://cdn.contentspeed.ro/dualsim.websales.ro/cs-content/cs-photos/products/original/assassins-creed-mirage-joc-pentru-ps5-disc_13763_1_17799862362684.jpg",
+  "ks-017": "https://www.goodgame.co.il/images/itempics/3307216265115_080120241644511.jpg",
+  "ks-018": "https://rimage.ripley.com.pe/home.ripley/Attachment/MKP/2239/PMP00001710008/full_image-1.jpeg",
+  "ks-019": "https://mightyape.co.ke/public/uploads/all/OgtzcmA9QA4rNgTprl7LLmDnwyyx8uIf75A5KCUj.jpg",
+  "ks-020": "https://ecommerce.datablitz.com.ph/cdn/shop/files/ngfnfgxcxcvv_800x.jpg?v=1713175041",
+  "ks-021": "https://i5-mx.walmartimages.com/mg/gm/3pp/asr/6e7f323f-932c-4de4-a797-33a57da7c1e6.4b1b5987b6b39fd444b86d844ecc4fd1.jpeg?odnBg=ffffff&odnHeight=2000&odnWidth=2000",
+  "ks-022": "https://cdn.awsli.com.br/600x1000/2871/2871689/produto/386151323/avatar-frontiers-of-pandora-ps5-5yucfpzrc4.png",
+  "ks-023": "https://media.falabella.com/falabellaCO/126693495_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover",
+  "ks-024": "https://ecommerce.datablitz.com.ph/cdn/shop/products/6477142_sd_5951cdc1-8bad-4939-a445-7d92f1a81b69.jpg?v=1676856242",
+  "ks-025": "https://m.media-amazon.com/images/M/MV5BNzc0NTc2YWEtNzE1YS00NGQ1LWE3OGMtNDY2OGVhZjIwYjcxXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+  "ks-026": "https://media.rueducommerce.fr/mktp/product/productImage/8/65/da8947aaac3549abb9b4b299192b9ea7.webp",
+  "ks-027": "https://media.falabella.com/falabellaPE/124694513_01/public",
+  "ks-028": "https://www.games2egypt.com/Images/Products/25261?fileFormat=2&height=700&v=637264699246430000",
+  "ks-029": "https://media.gamestop.com/i/gamestop/11206917-11206914?fmt=auto&h=768&w=768",
+  "ks-030": "https://www.storeplay.pe/files/images/productos/1771540256-minecraft-legends-deluxe-edition-ps5-0.webp",
+  "ks-031": "https://i5.walmartimages.com/seo/Wild-Hearts-PlayStation-5_cb77ce08-21ed-42b2-94b9-b85a9fb8e6a4.bce4e54209481137248e2e7f34df2979.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
+  "ks-032": "https://i5.walmartimages.com/asr/3932b582-ca5b-4911-90e7-92f7ca642a89.74b1b485394ff826cca0fe5a4043c1b8.jpeg",
+  "ks-033": "https://i5.walmartimages.com/seo/Gotham-Knights-PlayStation-5_893cd3bc-4618-4ba9-b91a-cebdc3d3a172.4fc0b62ce39a979091f16f490b6ca025.jpeg",
+  "ks-034": "https://nelooq.com/liveimages/nelooq_cms_products/1302752251.jpg",
+  "ks-035": "https://media.gamestop.com/i/gamestop/11207207?fmt=auto&h=768&w=768",
+  "ks-036": "https://toyorgame.com.sg/cdn/shop/products/CoverPS4_d4822cf9-20c0-4083-9a90-32b1601df856.jpg?v=1632298175",
+  "ks-037": "https://product.hstatic.net/1000231532/product/a77bcdb2e19246b0abb007238e4e7e82_4f66072afbf54f4ab20e15b969b0317d.jpg",
+  "ks-038": "https://cdn.awsli.com.br/800x800/2692/2692577/produto/247106598/ufc-4-xbox-one-midia-digital-a88e56c8-n7kjzwj46u.jpg",
+  "ks-039": "https://8-bits.cl/cdn/shop/products/back4bloodps5.jpg?v=1697305019&width=1445",
+  "ks-040": "https://img.pchome.com.tw/cs/items/DGBJGAA900FCHAP/000001_1659326372.jpg",
+  "ks-041": "https://a.allegroimg.com/original/11af0a/7bd232944b71ab8109db8de2d686/LIMBO-PL-XBOX-ONE-X-S-KLUCZ",
+  "ks-042": "https://www.kotaworld.it/images/2026/09/22/football-manager-27-cover-1600x900-1_risultato_medium.jpg",
+  "ks-043": "https://arkaden.dk/app/uploads/2026/04/M2039_KeyArt_3840x2160_Variant-scaled.jpg",
+  "ks-044": "https://www.wog.ch/nas/cover_xl/x1/x1_metro2033redux.jpg",
+  "ks-045": "https://store-images.s-microsoft.com/image/apps.1865.71809554577530464.cb2c0ad9-fe6e-458d-8dc5-24fd7199c312.662daaf1-db78-407c-8782-2a270069ba78",
+  "ks-046": "https://image.news.livedoor.com/newsimage/stf/4/e/4e30c_1838_95bfc6ee967ab2aec8a1692c4d20ac67.jpg",
+  "ks-047": "https://tgs.sega.jp/2026/ja/lineup/01/img/header.webp",
+  "ks-048": "https://nintendo-online.de/_next/image?q=90&url=https%3A%2F%2Fcdn.nintendo-online.de%2F1786132748122-44-d72e7519-6784-4af6-80a6-586a5e735f96-coc5tb-igdb-original.webp&w=3840",
+  "ks-049": "https://arkaden.dk/app/uploads/2026/04/M2039_KeyArt_3840x2160_Variant-scaled.jpg",
+  "ks-050": "https://image.news.livedoor.com/newsimage/stf/4/e/4e30c_1838_95bfc6ee967ab2aec8a1692c4d20ac67.jpg",
+  "ks-051": "https://tgs.sega.jp/2026/ja/lineup/01/img/header.webp",
+  "ks-052": "https://cdn.cloudflare.steamstatic.com/steam/apps/4538140/header.jpg",
+  "ks-053": "https://nintendo-online.de/_next/image?q=90&url=https%3A%2F%2Fcdn.nintendo-online.de%2F1786132748122-44-d72e7519-6784-4af6-80a6-586a5e735f96-coc5tb-igdb-original.webp&w=3840",
+  "ks-054": "https://cdn.simulationdaily.com/2025/06/9a712bc8-new-paralives-logo.jpg",
+  "ks-055": "https://cdn.alza.cz/Foto/ImgGalery/Image/persona-4-revival-keyart-characters.jpg",
+  "ks-088": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-089": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-090": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-091": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-092": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-093": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-094": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-095": "https://cms-assets.xboxservices.com/assets/4c/c2/4cc260a2-868b-4f21-9cdc-ca7f238ed529.jpg?h=600&n=Ultimate-Boxart-1080x1080.jpg&o=f&q=90&w=600",
+  "ks-096": "https://www.sony.jp/playstation/module_images/C1/item23.jpg",
+  "ks-097": "https://www.sony.jp/playstation/module_images/C1/item23.jpg",
+  "ks-098": "https://www.sony.jp/playstation/module_images/C1/item23.jpg",
+  "ks-099": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-100": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-101": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-102": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-103": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-104": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-105": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-106": "https://giftcardsify.com/image/cache/catalog/giftcards-products/steam-gift-card-800x800.png",
+  "ks-107": "https://livecards.net/_pi/ea-origin-gift-card-30-eur-de-76718.jpg?v=1",
+  "ks-108": "https://livecards.net/_pi/ea-origin-gift-card-30-eur-de-76718.jpg?v=1",
+  "ks-109": "https://livecards.net/_pi/ea-origin-gift-card-30-eur-de-76718.jpg?v=1",
+  "ks-110": "https://cdn.mos.cms.futurecdn.net/uWzrrjPJhUwZhaHPjDYcmn.jpg",
+  "ks-111": "https://static.thairath.co.th/media/dFQROr7oWzulq5Fa5yPDlL0BMavKfCBZ5sLOuJEbVHWudG1gXRDtQu0BQn9Bq5p5mxO.jpg",
+  "ks-112": "https://logowik.com/content/uploads/images/netflix-wordmark4555.logowik.com.webp",
+  "ks-113": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 420%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%238b5cf6%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a1745%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22640%22 height=%22420%22 rx=%2240%22 fill=%22%230e0c15%22/%3E%3Crect x=%2276%22 y=%2270%22 width=%22488%22 height=%22280%22 rx=%2230%22 fill=%22url(%23g)%22 stroke=%22%23c5adff%22 stroke-opacity=%22.5%22 stroke-width=%226%22/%3E%3Cpath d=%22M125 150h390M125 190h220%22 stroke=%22white%22 stroke-opacity=%22.18%22 stroke-width=%2212%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22485%22 cy=%22285%22 r=%2240%22 fill=%22%23f5eaff%22/%3E%3Cpath d=%22M465 285l14 14 29-34%22 fill=%22none%22 stroke=%22%236b35c8%22 stroke-width=%2210%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%22125%22 y=%22278%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2234%22 fill=%22white%22%3EDIGITAL%3C/text%3E%3Ctext x=%22125%22 y=%22320%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2234%22 fill=%22white%22%3EACTIVATION%3C/text%3E%3C/svg%3E"
+};
+
+function getPlatformBadge(platform) {
+  const value = String(platform || "").toLowerCase();
+  let brand = "generic", fallback = "✦", icon = "";
+  if (value.includes("playstation") || value.includes("ps4") || value.includes("ps5")) {
+    brand = "playstation"; fallback = "PS"; icon = "playstation";
+  } else if (value.includes("xbox")) {
+    brand = "xbox"; fallback = "X"; icon = "xbox";
+  } else if (value.includes("steam")) {
+    brand = "steam"; fallback = "S"; icon = "steam";
+  } else if (value.includes("nintendo")) {
+    brand = "nintendo"; fallback = "N"; icon = "nintendo";
+  } else if (value.includes("fortnite")) {
+    brand = "epic"; fallback = "F"; icon = "epicgames";
+  } else if (value.includes("battlefield")) {
+    brand = "ea"; fallback = "BF"; icon = "ea";
+  } else if (value.includes("spotify")) {
+    brand = "spotify"; fallback = "♫"; icon = "spotify";
+  } else if (value.includes("youtube")) {
+    brand = "youtube"; fallback = "▶"; icon = "youtube";
+  } else if (value.includes("netflix")) {
+    brand = "netflix"; fallback = "N"; icon = "netflix";
+  } else if (value.includes("origin") || value.includes("ea")) {
+    brand = "ea"; fallback = "EA"; icon = "ea";
+  } else if (value.includes("mobile")) {
+    brand = "mobile"; fallback = "▯";
+  } else if (value.includes("pc")) {
+    brand = "pc"; fallback = "PC"; icon = "windows";
+  } else if (value.includes("digital")) {
+    brand = "digital"; fallback = "✦";
+  }
+  const iconMarkup = icon
+    ? `<img src="https://cdn.simpleicons.org/${icon}/ffffff" alt="" loading="lazy" onerror="this.remove()">`
+    : "";
+  return `<span class="platform-mark platform-${brand}" role="img" aria-label="پلتفرم ${escapeHTML(platform)}" title="${escapeHTML(platform)}"><span class="platform-fallback">${fallback}</span>${iconMarkup}</span>`;
+}
+
+function productImage(product, className) {
+  if (!product.image) return "";
+  return `<img class="${className}" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.remove()">`;
+}
+
+
 const products = rawProducts.map((item, index) => ({
   id: `ks-${String(index + 1).padStart(3, "0")}`,
   name: item[0],
@@ -156,7 +282,10 @@ const products = rawProducts.map((item, index) => ({
   symbol: item[6],
   custom: Boolean(item[7]),
   featured: Boolean(item[8])
-})).filter(product => !["boardgames", "accessories"].includes(product.categoryKey));
+})).filter(product => !["boardgames", "accessories"].includes(product.categoryKey)).map(product => ({
+  ...product,
+  image: PRODUCT_IMAGES[product.id] || ""
+}));
 
 const categoryCards = [
   { key: "fortnite", title: "Fortnite & Battlefield", subtitle: "بسته‌ها و کوین‌ها", symbol: "🎯" },
@@ -266,13 +395,13 @@ function productDescription(product) {
   ];
 }
 function productCard(product) {
-  const badge = product.custom ? "قیمت اختصاصی Kingshop" : "ویترین Kingshop";
   return `
     <article class="product-card">
       <a class="product-link" href="#product/${product.id}" aria-label="مشاهده جزئیات ${escapeHTML(product.name)}">
         <div class="product-art ${escapeHTML(product.type)}">
-          <span class="product-badge">${badge}</span>
-          <span class="art-symbol">${escapeHTML(product.symbol)}</span>
+          <span class="art-symbol" aria-hidden="true">${escapeHTML(product.symbol)}</span>
+          ${productImage(product, "product-cover")}
+          ${getPlatformBadge(product.platform)}
           <span class="art-label">${escapeHTML(product.platform.toUpperCase())}</span>
         </div>
         <div class="product-info">
@@ -362,7 +491,7 @@ function renderProduct(id) {
   app.innerHTML = `
     <div class="breadcrumb"><a href="#home">خانه</a>　/　<a href="#category/${product.categoryKey}">${escapeHTML(product.category)}</a>　/　${escapeHTML(product.name)}</div>
     <div class="detail-layout">
-      <div class="detail-art ${escapeHTML(product.type)}"><span class="art-symbol">${escapeHTML(product.symbol)}</span><span class="art-label">${escapeHTML(product.platform.toUpperCase())}</span></div>
+      <div class="detail-art ${escapeHTML(product.type)}"><span class="art-symbol" aria-hidden="true">${escapeHTML(product.symbol)}</span>${productImage(product, "detail-cover")}${getPlatformBadge(product.platform)}<span class="art-label">${escapeHTML(product.platform.toUpperCase())}</span></div>
       <section class="detail-panel">
         <div class="product-category">${escapeHTML(product.category)}</div>
         <h1>${escapeHTML(product.name)}</h1>
@@ -400,7 +529,7 @@ function renderCart() {
     <div class="cart-layout">
       <section class="cart-list" aria-label="محصولات سبد خرید">${entries.map(({product, qty}) => `
         <div class="cart-row">
-          <div class="cart-thumb">${escapeHTML(product.symbol)}</div>
+          <div class="cart-thumb"><span aria-hidden="true">${escapeHTML(product.symbol)}</span>${productImage(product, "cart-cover")}</div>
           <div><h3>${escapeHTML(product.name)}</h3><p>${escapeHTML(product.platform)} · ${formatPrice(product.price)} تومان برای هر عدد</p><div class="row-price">جمع ردیف: ${formatPrice(product.price * qty)} تومان</div></div>
           <div class="cart-row-actions"><button data-action="decrease" data-id="${product.id}" aria-label="کم کردن">−</button><strong>${toFaDigits(qty)}</strong><button data-action="increase" data-id="${product.id}" aria-label="زیاد کردن">+</button><button class="remove" data-action="remove" data-id="${product.id}" aria-label="حذف محصول">×</button></div>
         </div>`).join("")}</section>
@@ -411,6 +540,7 @@ function renderCart() {
         <div class="summary-line summary-total"><span>مبلغ کل</span><strong>${formatPrice(total)} <small style="font-size:10px;color:var(--muted)">تومان</small></strong></div>
         <div class="checkout-note">ثبت سفارش از طریق تلگرام انجام می‌شود. با زدن دکمه زیر، گفت‌وگوی پشتیبانی Kingshop باز می‌شود و متن سفارش به‌صورت خودکار در کادر پیام قرار می‌گیرد. برای ارسال نهایی باید دکمه ارسال تلگرام را بزنی.</div>
         <a class="btn btn-primary checkout-btn" href="${telegramLink}" target="_blank" rel="noopener noreferrer">ثبت نهایی سفارش در تلگرام <span>↗</span></a>
+        <div class="vpn-warning" role="note"><span class="vpn-warning-icon" aria-hidden="true">!</span><span>برای باز شدن صحیح گفت‌وگوی تلگرام، قبل از ثبت سفارش VPN خود را روشن کنید. در غیر این صورت ممکن است لینک تلگرام باز نشود.</span></div>
         <div class="summary-small">مخاطب ثابت: @${TELEGRAM_USERNAME}<br>سبد خرید بعد از باز کردن تلگرام پاک نمی‌شود.</div>
       </aside>
     </div>`;
