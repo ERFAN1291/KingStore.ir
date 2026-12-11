@@ -62,7 +62,13 @@
   <div class="kp-backdrop" id="kpPrompt" role="dialog" aria-modal="true" aria-labelledby="kpPromptTitle">
     <div class="kp-prompt"><div class="kp-orb">♫</div><span class="kp-kicker">A LITTLE MUSIC?</span><h2 id="kpPromptTitle">امروز موسیقی گوش بدیم؟</h2><p>KING PLAYER آماده‌ست؛ انتخاب با توئه.</p><div class="kp-prompt-actions"><button class="kp-btn kp-primary" id="kpYes">آره، پخش کن</button><button class="kp-btn kp-quiet" id="kpNo">نه، فعلاً نه</button></div><small>این سؤال با هر بار بارگذاری دوباره صفحه نمایش داده می‌شود.</small></div>
   </div>
-  <button class="kp-fab" id="kpFab" aria-label="باز کردن KING PLAYER" hidden><span>♫</span><i></i></button>
+  <div class="kp-mini" id="kpFab" aria-label="پلیر کوچک KING PLAYER" hidden>
+    <button class="kp-mini-btn" id="kpMiniPrev" aria-label="آهنگ قبلی">‹|</button>
+    <button class="kp-mini-btn kp-mini-play" id="kpMiniPlay" aria-label="پخش یا مکث">▶</button>
+    <button class="kp-mini-btn" id="kpMiniNext" aria-label="آهنگ بعدی">|›</button>
+    <button class="kp-mini-info" id="kpMiniOpen" aria-label="باز کردن پلیر کامل"><strong id="kpMiniTitle">بوی گندم</strong><small id="kpMiniArtist">داریوش</small></button>
+    <span class="kp-mini-dot" aria-hidden="true"></span>
+  </div>
   <section class="kp-player" id="kpPlayer" aria-label="KING PLAYER" hidden>
     <header class="kp-head"><div class="kp-brand"><div class="kp-logo">K</div><div><strong>KING<span> PLAYER</span></strong><small>YOUR SOUND. YOUR SPACE.</small></div></div><div class="kp-head-actions"><button class="kp-icon-btn" id="kpMin" aria-label="کوچک کردن">−</button><button class="kp-icon-btn" id="kpClose" aria-label="بستن پلیر">×</button></div></header>
     <div class="kp-art"><div class="kp-art-ring"></div><div class="kp-art-note">♫</div><span class="kp-equalizer"><i></i><i></i><i></i><i></i><i></i></span></div>
