@@ -302,6 +302,13 @@ function productArtworkMarkup(product, detail = false) {
   return `${symbol}<img class="${imgClass}" src="${escapeHTML(src)}" alt="${escapeHTML(product.name)}" loading="${loading}" decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`;
 }
 
+function cartArtworkMarkup(product) {
+  const src = getProductArtwork(product);
+  const symbol = `<span class="cart-art-symbol">${escapeHTML(product.symbol)}</span>`;
+  if (!src) return symbol;
+  return `${symbol}<img class="cart-photo" src="${escapeHTML(src)}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`;
+}
+
 function getProduct(id) { return products.find(p => p.id === id); }
 function cartUnits() { return Object.values(cart).reduce((sum, qty) => sum + qty, 0); }
 function cartTotal() {
@@ -504,7 +511,7 @@ function renderCart() {
     <div class="cart-layout">
       <section class="cart-list" aria-label="محصولات سبد خرید">${entries.map(({product, qty}) => `
         <div class="cart-row">
-          <div class="cart-thumb">${escapeHTML(product.symbol)}</div>
+          <div class="cart-thumb ${escapeHTML(product.type)}">${cartArtworkMarkup(product)}</div>
           <div><h3>${escapeHTML(product.name)}</h3><p>${escapeHTML(product.platform)} · ${formatPrice(product.price)} تومان برای هر عدد</p><div class="row-price">جمع ردیف: ${formatPrice(product.price * qty)} تومان</div></div>
           <div class="cart-row-actions"><button data-action="decrease" data-id="${product.id}" aria-label="کم کردن">−</button><strong>${toFaDigits(qty)}</strong><button data-action="increase" data-id="${product.id}" aria-label="زیاد کردن">+</button><button class="remove" data-action="remove" data-id="${product.id}" aria-label="حذف محصول">×</button></div>
         </div>`).join("")}</section>
