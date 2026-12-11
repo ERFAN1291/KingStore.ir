@@ -27,7 +27,95 @@
     : '--:--';
 
   audio.preload = 'auto';
+  audio.crossOrigin = 'anonymous';
   audio.volume = 0.7;
+
+  // Build a 15-bar spectrum in the existing artwork panel.
+  const art = document.querySelector('#king-player-root .kp-art');
+  const spectrum = document.createElement('div');
+  spectrum.className = 'kp-spectrum';
+  spectrum.setAttribute('role', 'img');
+  spectrum.setAttribute('aria-label', 'موج‌نمای زنده موسیقی');
+  const BAR_COUNT = 15;
+  const bars = [];
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const bar = document.createElement('i');
+    bar.style.setProperty('--bar-hue', String(265 + i * 6.2));
+    spectrum.appendChild(bar);
+    bars.push(bar);
+  }
+  if (art) {
+    art.querySelectorAll('.kp-art-ring,.kp-art-note,.kp-equalizer').forEach(el => el.remove());
+    art.appendChild(spectrum);
+  }
+
+  let audioContext = null, analyser = null, frequencyData = null;
+  let mediaSource = null, animationFrame = 0, analysisFailed = false;
+  let fallbackTick = 0;
+
+  function prepareAnalyser() {
+    if (analyser || analysisFailed) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) throw new Error('Web Audio API unavailable');
+      audioContext = new AudioContextClass();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.78;
+      frequencyData = new Uint8Array(analyser.frequencyBinCount);
+      mediaSource = audioContext.createMediaElementSource(audio);
+      mediaSource.connect(analyser);
+      analyser.connect(audioContext.destination);
+    } catch (error) {
+      analysisFailed = true;
+      analyser = null;
+    }
+  }
+
+  function paintSpectrum(levels) {
+    bars.forEach((bar, i) => {
+      const level = Math.max(0.055, Math.min(1, levels[i]));
+      bar.style.setProperty('--bar-level', level.toFixed(3));
+    });
+  }
+
+  function animateSpectrum() {
+    if (!playing) return;
+    if (analyser && frequencyData) {
+      analyser.getByteFrequencyData(frequencyData);
+      const levels = bars.map((_, i) => {
+        const start = Math.floor(Math.pow(i / BAR_COUNT, 1.65) * 90);
+        const end = Math.max(start + 1, Math.floor(Math.pow((i + 1) / BAR_COUNT, 1.65) * 90));
+        let total = 0;
+        for (let j = start; j < end; j++) total += frequencyData[j] || 0;
+        return (total / (end - start)) / 255;
+      });
+      // If the host blocks cross-origin audio analysis, keep the display alive
+      // with a restrained visual fallback while the song itself keeps playing.
+      if (levels.every(value => value < 0.012)) {
+        fallbackTick += 1;
+        paintSpectrum(levels.map((_, i) => 0.12 + Math.abs(Math.sin(fallbackTick * 0.13 + i * 1.71)) * 0.5));
+      } else {
+        paintSpectrum(levels);
+      }
+    } else {
+      fallbackTick += 1;
+      paintSpectrum(bars.map((_, i) => 0.12 + Math.abs(Math.sin(fallbackTick * 0.13 + i * 1.71)) * 0.5));
+    }
+    animationFrame = requestAnimationFrame(animateSpectrum);
+  }
+
+  function startSpectrum() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    animationFrame = requestAnimationFrame(animateSpectrum);
+  }
+
+  function stopSpectrum() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    paintSpectrum(bars.map((_, i) => 0.16 + (i % 4) * 0.035));
+  }
 
   function renderList() {
     $('kpList').innerHTML = tracks.map((t, i) =>
@@ -65,6 +153,10 @@
   }
 
   async function play() {
+    prepareAnalyser();
+    if (audioContext && audioContext.state === 'suspended') {
+      try { await audioContext.resume(); } catch (e) {}
+    }
     if (!audio.src) audio.src = tracks[current].src;
     try {
       await audio.play();
@@ -72,10 +164,12 @@
       $('kpPlay').textContent = 'Ⅱ';
       $('kpMiniPlay').textContent = 'Ⅱ';
       $('kpStatus').textContent = 'در حال پخش';
+      startSpectrum();
       renderList();
     } catch (e) {
       playing = false;
       $('kpStatus').textContent = 'پخش شروع نشد؛ اتصال اینترنت یا فایل را بررسی کن';
+      stopSpectrum();
       $('kpPlay').textContent = '▶';
       $('kpMiniPlay').textContent = '▶';
       renderList();
@@ -85,6 +179,7 @@
   function pause() {
     audio.pause();
     playing = false;
+    stopSpectrum();
     $('kpPlay').textContent = '▶';
     $('kpMiniPlay').textContent = '▶';
     $('kpStatus').textContent = 'متوقف شد';
@@ -154,7 +249,7 @@
   audio.addEventListener('ended', () => { if (!repeat) next(false); });
   audio.addEventListener('waiting', () => { if (playing) $('kpStatus').textContent = 'در حال بارگذاری آهنگ…'; });
   audio.addEventListener('playing', () => { $('kpStatus').textContent = 'در حال پخش'; });
-  audio.addEventListener('error', () => { playing = false; $('kpStatus').textContent = 'بارگذاری آهنگ ناموفق بود؛ لینک فایل را بررسی کن'; renderList(); });
+  audio.addEventListener('error', () => { playing = false; stopSpectrum(); $('kpStatus').textContent = 'بارگذاری آهنگ ناموفق بود؛ لینک فایل را بررسی کن'; renderList(); });
 
   $('kpList').addEventListener('click', e => {
     const row = e.target.closest('.kp-track');
